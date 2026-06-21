@@ -1,28 +1,20 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react';
 import { Routes } from './config';
 
 function App() {
-  const [loading, setLoading] = useState(true)
-
-  const preloader = document.getElementById('preloader')
-
-  if (preloader) {
-    setTimeout(() => {
-      preloader.style.display = 'none'
-      setLoading(false)
-    }, 2000);
-  }
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setTimeout(() => setLoading(false), 1000)
-  }, [])
-  return (
-    !loading && (
-      // <Provider store={store}>
-      <Routes />
-      // </Provider>
-    )
-  )
+    // Only run this once on mount to hide the preloader
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+      preloader.style.display = 'none';
+    }
+    setLoading(false);
+  }, []);
+
+  if (loading) return null; // Keep app hidden until initial load
+  return <Routes />;
 }
 
 export default App;

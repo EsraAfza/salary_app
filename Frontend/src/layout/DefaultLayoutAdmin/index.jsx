@@ -1,35 +1,38 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { SidebarAdmin, HeaderAdmin, Footer } from '../../components';
 
 const DefaultLayoutAdmin = ({ children }) => {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
+
+  // REPLACE ONLY THIS useEffect BLOCK
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token && window.location.pathname !== '/admin/login') {
+      navigate('/admin/login');
+    }
+  }, [navigate]);
+
+  // REMOVE the "if (!isReady)" block entirely. 
+  // It is unnecessary and is likely causing your screen to go blank.
 
   return (
     <div className='dark:bg-boxdark-2 dark:text-bodydark'>
-      {/* <!-- ===== Page Wrapper Start ===== --> */}
       <div className='flex h-screen overflow-hidden'>
-        {/* <!-- ===== Sidebar Start ===== --> */}
         <SidebarAdmin sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-        {/* <!-- ===== Sidebar End ===== --> */}
-
-        {/* <!-- ===== Content Area Start ===== --> */}
+        
         <div className='relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden'>
-          {/* <!-- ===== Header Start ===== --> */}
           <HeaderAdmin sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-          {/* <!-- ===== Header End ===== --> */}
-
-          {/* <!-- ===== Main Content Start ===== --> */}
+          
           <main>
             <div className='mx-auto max-w-screen-2xl p-4 md:p-6 2xl:p-10'>
               {children}
             </div>
           </main>
-          {/* <!-- ===== Main Content End ===== --> */}
           <Footer />
         </div>
-        {/* <!-- ===== Content Area End ===== --> */}
       </div>
-      {/* <!-- ===== Page Wrapper End ===== --> */}
     </div>
   )
 }
